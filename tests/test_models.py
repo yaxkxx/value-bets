@@ -123,6 +123,13 @@ def test_parlays():
     pk = best[2]
     assert {r["match"] for r in pk["legs"]} == {"A", "B"} and close(pk["dec"], pk["legs"][0]["dec"] * pk["legs"][1]["dec"])
     assert parlay.tier_of(-200) == "seguro" and parlay.tier_of(120) == "valor" and parlay.tier_of(850) == "sonador"
+    import pandas as pd  # nivel sin picks con valor: sale el mejor del rango marcado como relleno
+    df = pd.DataFrame({"us": [-200, -180, 400], "ev": [-0.08, -0.05, 0.10], "p": [0.6, 0.6, 0.2],
+                       "p_model": [0.6, 0.6, 0.2], "fair": [0.64, 0.62, 0.18]})
+    t = parlay.tiers(df)
+    assert len(t["seguro"]) == 1 and t["seguro"]["us"].iloc[0] == -180 and t["seguro"]["relleno"].iloc[0] == "sin_valor"
+    assert t["sonador"]["relleno"].iloc[0] == "" and t["valor"]["relleno"].iloc[0] == "fuera"
+    assert t["valor"]["us"].iloc[0] == 400  # sin momios en el rango: el de mejor EV del partido
 
 
 def test_tipsters():

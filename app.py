@@ -322,9 +322,14 @@ def tier_section(tiers, prefix, label="", sport_=None):
     for t, (title, sub) in TIER_INFO.items():
         st.markdown(f"<div class='tier'>{title}<span>{sub}</span></div>", unsafe_allow_html=True)
         if tiers[t].empty:
-            st.caption("Nada en este rango con valor ahora mismo. No apostar también es una buena apuesta.")
-        else:
-            pick_cards(tiers[t], f"{prefix}-{t}", label, sport_)
+            st.caption("La casa aún no publica momios.")
+            continue
+        flag = tiers[t]["relleno"].iloc[0]
+        if flag == "sin_valor":
+            st.caption("⚠️ Ninguno con ventaja en este rango. Este es el mejor que hay: mira el % de valor antes de jugarlo.")
+        elif flag == "fuera":
+            st.caption("⚠️ La casa no tiene momios en este rango. Este es el más parecido del partido (fuera del rango).")
+        pick_cards(tiers[t], f"{prefix}-{t}", label, sport_)
 
 
 def parlay_card(c, pk, key, sport_, label, multi=False):

@@ -33,11 +33,20 @@ def sane(df):
 
 def tiers(df, n=3):
     """{nivel: picks en su rango de momio}. Valor y soñadores exigen EV+. En seguros los favoritos casi nunca
-    traen EV+ (el mercado los afina mucho), así que se aceptan hasta −3% de EV y la tarjeta lo dice."""
-    df = sane(df).assign(nivel=lambda d: d["us"].map(tier_of))
+    traen EV+ (el mercado los afina mucho), así que se aceptan hasta −3% de EV y la tarjeta lo dice.
+    Un nivel nunca queda vacío si hay momios: relleno="sin_valor" = el mejor del rango aunque no tenga valor;
+    relleno="fuera" = la casa no tiene momios en el rango y va el más parecido del partido."""
+    df = df.assign(nivel=lambda d: d["us"].map(tier_of), relleno="")
+    ok = sane(df)
+    closest = {"seguro": "p", "valor": "ev", "sonador": "us"}  # qué se parece más a cada nivel
     out = {}
     for t in TIERS:
-        d = df[(df["nivel"] == t) & (df["ev"] > (-0.03 if t == "seguro" else 0)) & (df["p"] >= MIN_P[t])]
+        d = ok[(ok["nivel"] == t) & (ok["ev"] > (-0.03 if t == "seguro" else 0)) & (ok["p"] >= MIN_P[t])]
+        if d.empty:  # primero los que no contradicen al mercado; si no hay, cualquiera
+            src = ok if (ok["nivel"] == t).any() else df
+            d = src[src["nivel"] == t].sort_values("ev", ascending=False).head(1).assign(relleno="sin_valor")
+        if d.empty and not df.empty:
+            d = (ok if not ok.empty else df).sort_values(closest[t], ascending=False).head(1).assign(relleno="fuera")
         out[t] = d.sort_values("ev", ascending=False).head(n)
     return out
 

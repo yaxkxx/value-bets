@@ -1,0 +1,76 @@
+[
+  {
+    "sport": "Fútbol", "league": "Liga MX", "home": "América", "away": "Tigres", "date": "2026-12-13",
+    "inputs": {"league_avg_goals": 1.38, "home_gf": 1.85, "home_ga": 0.95, "away_gf": 1.60, "away_ga": 1.05,
+               "home_xg": 1.75, "home_xga": 1.00, "away_xg": 1.50, "away_xga": 1.10,
+               "xg_weight": 0.6, "home_adv": 1.12, "rho": -0.10},
+    "odds": {"1X2": {"Local": "2.00", "Empate": "3.50", "Visita": "3.80"},
+             "Doble Oportunidad": {"1X": "1.30", "X2": "1.85", "12": "1.33"},
+             "Ambos Anotan": {"Sí": "1.80", "No": "1.95"},
+             "Over/Under 1.5": {"Over": "1.28", "Under": "3.60"},
+             "Over/Under 2.5": {"Over": "-110", "Under": "-105"},
+             "Over/Under 3.5": {"Over": "+210", "Under": "-275"}},
+    "players": [{"name": "Henry Martín", "side": "home", "xg90": 0.48, "minutes": 80, "odds": "+175"},
+                {"name": "Ángel Correa", "side": "away", "xg90": 0.35, "minutes": 85, "odds": "+240"}]
+  },
+  {
+    "sport": "Fútbol", "league": "Champions League", "home": "Real Madrid", "away": "Manchester City", "date": "2026-12-09",
+    "inputs": {"league_avg_goals": 1.45, "home_gf": 2.20, "home_ga": 1.00, "away_gf": 2.05, "away_ga": 1.10,
+               "home_xg": 2.05, "home_xga": 1.15, "away_xg": 2.10, "away_xga": 1.05,
+               "xg_weight": 0.6, "home_adv": 1.10, "rho": -0.08},
+    "odds": {"1X2": {"Local": "2.25", "Empate": "3.75", "Visita": "3.00"},
+             "Doble Oportunidad": {"1X": "1.45", "X2": "1.68", "12": "1.30"},
+             "Ambos Anotan": {"Sí": "1.55", "No": "2.40"},
+             "Over/Under 1.5": {"Over": "1.18", "Under": "4.80"},
+             "Over/Under 2.5": {"Over": "1.57", "Under": "2.40"},
+             "Over/Under 3.5": {"Over": "2.45", "Under": "1.53"}},
+    "players": [{"name": "Kylian Mbappé", "side": "home", "xg90": 0.72, "minutes": 88, "odds": "1.95"},
+                {"name": "Erling Haaland", "side": "away", "xg90": 0.80, "minutes": 85, "odds": "2.00"}]
+  },
+  {
+    "sport": "NFL", "league": "NFL Semana 15", "home": "Kansas City Chiefs", "away": "Buffalo Bills", "date": "2026-12-13",
+    "inputs": {"league_ppg": 22.8, "home_pf": 24.5, "home_pa": 19.8, "away_pf": 28.0, "away_pa": 21.5,
+               "home_off_epa": 0.08, "home_def_epa": -0.03, "away_off_epa": 0.14, "away_def_epa": 0.01,
+               "home_pace": 64, "away_pace": 63, "hfa": 1.5, "epa_weight": 0.5, "plays_per_drive": 5.7},
+    "odds": {"Moneyline": {"Local": "-120", "Visita": "+100"},
+             "Spread": {"line": -1.5, "Local": "-110", "Visita": "-110"},
+             "Total": {"line": 48.5, "Over": "-110", "Under": "-110"}},
+    "players": [{"name": "Travis Kelce", "side": "home", "rz_share": 0.13, "odds": "+190"},
+                {"name": "Josh Allen", "side": "away", "rz_share": 0.17, "odds": "+160"},
+                {"name": "James Cook", "side": "away", "rz_share": 0.24, "odds": "+115"}]
+  },
+  {
+    "sport": "NFL", "league": "NFL Semana 15", "home": "Philadelphia Eagles", "away": "Dallas Cowboys", "date": "2026-12-14",
+    "inputs": {"league_ppg": 22.8, "home_pf": 26.8, "home_pa": 18.2, "away_pf": 23.0, "away_pa": 25.4,
+               "home_off_epa": 0.10, "home_def_epa": -0.06, "away_off_epa": 0.03, "away_def_epa": 0.06,
+               "home_pace": 62, "away_pace": 65, "hfa": 1.5, "epa_weight": 0.5, "plays_per_drive": 5.7},
+    "odds": {"Moneyline": {"Local": "-280", "Visita": "+230"},
+             "Spread": {"line": -6.5, "Local": "-110", "Visita": "-110"},
+             "Total": {"line": 46.5, "Over": "-110", "Under": "-110"}},
+    "players": [{"name": "Saquon Barkley", "side": "home", "rz_share": 0.26, "odds": "-130"},
+                {"name": "Jalen Hurts", "side": "home", "rz_share": 0.20, "odds": "+110"},
+                {"name": "CeeDee Lamb", "side": "away", "rz_share": 0.16, "odds": "+175"}]
+  },
+  {
+    "sport": "Básquetbol", "league": "NBA", "home": "Boston Celtics", "away": "Denver Nuggets", "date": "2026-12-12",
+    "inputs": {"league_pace": 99.5, "league_ortg": 115.5, "home_pace": 97.5, "away_pace": 99.0,
+               "home_ortg": 120.5, "home_drtg": 111.0, "away_ortg": 119.8, "away_drtg": 114.5,
+               "hca": 2.5, "home_inj": 0.0, "away_inj": 1.5, "margin_sd": 12.5, "total_sd": 19.0, "minutes": 48},
+    "odds": {"Moneyline": {"Local": "-300", "Visita": "+240"},
+             "Spread": {"line": -7.5, "Local": "-110", "Visita": "-110"},
+             "Total": {"line": 226.5, "Over": "-110", "Under": "-110"}},
+    "players": [{"name": "Jaylen Brown", "side": "home", "avg_pts": 26.5, "sd": 6.5, "line": 25.5, "over": "-115", "under": "-105"},
+                {"name": "Nikola Jokić", "side": "away", "avg_pts": 29.0, "sd": 7.0, "line": 28.5, "over": "-110", "under": "-110"}]
+  },
+  {
+    "sport": "Básquetbol", "league": "EuroLeague", "home": "Real Madrid", "away": "Olympiacos", "date": "2026-12-11",
+    "inputs": {"league_pace": 72.0, "league_ortg": 113.0, "home_pace": 72.5, "away_pace": 71.0,
+               "home_ortg": 118.0, "home_drtg": 108.5, "away_ortg": 117.0, "away_drtg": 107.5,
+               "hca": 3.0, "home_inj": 0.0, "away_inj": 0.0, "margin_sd": 11.0, "total_sd": 15.0, "minutes": 40},
+    "odds": {"Moneyline": {"Local": "-150", "Visita": "+125"},
+             "Spread": {"line": -2.5, "Local": "-110", "Visita": "-110"},
+             "Total": {"line": 160.5, "Over": "-110", "Under": "-110"}},
+    "players": [{"name": "Facundo Campazzo", "side": "home", "avg_pts": 12.5, "sd": 4.5, "line": 11.5, "over": "-120", "under": "-105"},
+                {"name": "Sasha Vezenkov", "side": "away", "avg_pts": 16.0, "sd": 5.5, "line": 15.5, "over": "-110", "under": "-115"}]
+  }
+]
